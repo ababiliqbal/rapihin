@@ -1,0 +1,20 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Frontend (Next.js)
+node_modules/
+.next/
+out/
+
+# Backend (Python / FastAPI)
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
