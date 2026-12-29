@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.limiter import limiter
-from app.routers import auth_router
+from app.routers import auth_router, categories_router, tasks_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -42,6 +42,8 @@ app.add_middleware(
 )
 
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
+app.include_router(categories_router, prefix=settings.API_V1_PREFIX)
+app.include_router(tasks_router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/health", tags=["Health"])
