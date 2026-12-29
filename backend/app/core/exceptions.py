@@ -41,6 +41,27 @@ def _format_validation_error_message(error: dict[str, Any]) -> str:
         max_length = ctx.get("max_length")
         if max_length is not None:
             return f"Maksimal {max_length} karakter"
+    if err_type == "enum":
+        expected = ctx.get("expected")
+        if expected:
+            return f"Nilai harus salah satu dari: {expected}"
+        return "Nilai pilihan tidak valid"
+    if err_type == "uuid_parsing":
+        return "Format UUID tidak valid"
+    if err_type in {"datetime_from_date_parsing", "datetime_parsing"}:
+        return "Format tanggal/waktu tidak valid (gunakan ISO 8601)"
+    if err_type == "greater_than_equal":
+        ge = ctx.get("ge")
+        if ge is not None:
+            return f"Nilai minimal {ge}"
+    if err_type == "less_than_equal":
+        le = ctx.get("le")
+        if le is not None:
+            return f"Nilai maksimal {le}"
+    if err_type == "int_parsing":
+        return "Nilai harus berupa bilangan bulat"
+    if err_type == "string_type":
+        return "Nilai harus berupa teks"
     if err_type == "value_error" and "email" in msg.lower():
         return "Format email tidak valid"
     if err_type == "json_invalid":
