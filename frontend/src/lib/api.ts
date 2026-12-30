@@ -187,7 +187,10 @@ export async function apiRequest<T>(
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw error;
+    }
     throw new ApiError(
       0,
       "Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan coba lagi.",
