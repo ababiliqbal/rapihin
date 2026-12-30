@@ -24,7 +24,7 @@ export function ToastContainer({
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2.5 sm:right-6 sm:bottom-6"
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2.5 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-auto sm:max-w-md"
     >
       {toasts.map((toast) => {
         const styles =
@@ -58,14 +58,14 @@ export function ToastContainer({
                 aria-hidden="true"
               />
             )}
-            <p className="flex-1 text-sm font-medium leading-snug">
+            <p className="min-w-0 flex-1 break-words text-sm leading-snug font-medium">
               {toast.message}
             </p>
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Tutup notifikasi"
-              className="rounded-lg p-1 text-[#5A6E66] transition-colors hover:bg-[#F3F7F4] hover:text-[#16241F]"
+              className="shrink-0 rounded-lg p-1 text-[#5A6E66] transition-colors hover:bg-[#F3F7F4] hover:text-[#16241F]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
