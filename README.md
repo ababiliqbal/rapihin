@@ -14,6 +14,7 @@
 | **REST API (Backend)**                  | [https://rapihin-api.vercel.app](https://rapihin-api.vercel.app)                           |
 | **Dokumentasi Interaktif (Swagger UI)** | [https://rapihin-api.vercel.app/docs](https://rapihin-api.vercel.app/docs)                 |
 | **Spesifikasi OpenAPI (JSON)**          | [https://rapihin-api.vercel.app/openapi.json](https://rapihin-api.vercel.app/openapi.json) |
+| **Video Demo & Penjelasan Teknis**      | [https://youtu.be/Zp2Wx1Xnd6Q](https://youtu.be/Zp2Wx1Xnd6Q)                               |
 
 **Kredensial Akun Demo (Sudah Terisi 4 Kategori & 12 Tugas):**
 
